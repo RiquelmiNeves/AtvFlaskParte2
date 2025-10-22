@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Bem-vindo!!{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="Apresentacao">
+        <img src="{{ url_for('static', filename='imgs/IFRO.jpg') }}" alt="Logo IFRO" width="250">
+
+        <h1>Seja bem-vindo ao meu site</h1>
+        <p>Esta página foi criada para ser a porta de entrada do projeto e servir como teste de navegação entre as páginas.</p>
+
+        <div class="botoes">
+            <div class="botao-login">
+                <a href="/login">Já possui uma conta?</a>
+            </div>
+            <div class="botao-cadastro">
+                <a href="/cadastro">Não tenho uma conta</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
