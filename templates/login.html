@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Login</h1>
+    <a href="/">Voltar</a>
+    <form id="formLogin">
+        <label>Email:</label><br>
+        <input type="email" id="email" name="email"><br>
+
+        <label>Senha:</label><br>
+        <input type="password" id="senha" name="senha"><br><br>
+
+        <button type="button" onclick="validarLogin()">Entrar</button>
+        <p><a href="/cadastro">Criar Login</a></p>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

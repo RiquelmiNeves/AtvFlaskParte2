@@ -1,5 +1,5 @@
-import json
 from flask import Flask, render_template, request, jsonify
+import json, os
 
 app_rick = Flask(__name__, template_folder='templates')
 
@@ -15,25 +15,28 @@ def login():
 def cadastro():
     return render_template("cadastro.html")
 
-@app_rick.route("/salvar_cadastro", methods=["POST"])
-def salvar_cadastro():
+@app_rick.route("/conteudo")
+def conteudo():
+    return render_template("conteudo.html")
+
+@app_rick.route("/verificar_login", methods=["POST"])
+def verificar_login():
     dados = request.get_json()
-    if not dados:
-        return jsonify({"sucesso": False, "mensagem": "Dados inválidos"})
+    email = dados.get("email")
+    senha = dados.get("senha")
+    caminho = "/workspaces/AtvFlaskParte2/dbfake.json"
 
-    try:
+    if not os.path.exists(caminho) or os.stat(caminho).st_size == 0:
+        return jsonify({"status": "erro"})
 
-        with open("dbfake.json", "r") as f:
-            lista = json.load(f)
-    except FileNotFoundError:
-        lista = []
+    with open(caminho, "r") as f:
+        usuarios = json.load(f)
 
-    lista.append(dados)
+    for u in usuarios:
+        if u["email"] == email and u["senha"] == senha:
+            return jsonify({"status": "ok"})
 
-    with open("dbfake.json", "w") as f:
-        json.dump(lista, f, indent=4)
+    return jsonify({"status": "erro"})
 
-    return jsonify({"sucesso": True, "mensagem": "Cadastro realizado com sucesso!"})
-
-if __name__ == "__main__": 
-     app_rick.run(port=8000, debug=True)
+if __name__ == "__main__":
+    app_rick.run(port=8000)

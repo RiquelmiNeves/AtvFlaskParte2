@@ -5,6 +5,7 @@
 {% block content %}
 <div class="container">
     <h1>Cadastro de Usuário</h1>
+    <a href="/">Voltar</a>
     <form id="formCadastro">
         <label>Nome completo:</label><br>
         <input type="text" id="nome" name="nome"><br>
@@ -29,6 +30,7 @@
 
         <button type="button" onclick="validarCadastro()">Cadastrar</button>
     </form>
+    <a href="/login">Ja tenho uma conta</a>
 </div>
 
 <script src="{{ url_for('static', filename='js/cadastra.js') }}"></script>
