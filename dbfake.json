@@ -14,5 +14,13 @@
         "telefone": "4534",
         "endereco": "Rua Palmeiras Lagoinha 6347",
         "senha": "A!1234"
+    },
+    {
+        "nome": "ANA SOARES APONTES",
+        "cpf": "555.888.777-22",
+        "email": "riquelmeneves@gmail.com",
+        "telefone": "69992572837",
+        "endereco": "Rua Palmeiras Lagoinha 6347",
+        "senha": "1234A!"
     }
 ]

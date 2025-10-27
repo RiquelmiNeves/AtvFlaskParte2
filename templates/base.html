@@ -3,26 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Minha pagina{% endblock %}</title>
+    <title>{% block title %}Minha página{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/staly.css') }}">
 </head>
 <body>
 
-    <header>
-        <nav>
-            <a href="#">Link 1</a>
-            <a href="#">Link 2</a>
-            <a href="#">Link 3</a>
-        </nav>
-    </header>
+<header>
+    <div class="header-container">
+        <img src="{{ url_for('static', filename='imgs/logoheader.png') }}" alt="Logo" class="logo-header">
+    </div>
+</header>
 
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
 
-    <footer>
-        <p>IFRO - Zona Norte</p>
-    </footer>
+<footer>
+    <p>IFRO - Zona Norte</p>
+</footer>
 
 </body>
 </html>

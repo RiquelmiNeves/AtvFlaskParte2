@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Bem-vindo{% endblock %}
+
+{% block content %}
+<div class="container">
+    <img src="{{ url_for('static', filename='imgs/bemvindo.jpg') }}" alt="Bem-vindo" class="img-destaque">
+    <h1>✅ Login realizado com sucesso!</h1>
+    <a href="/" class="btn">Voltar para Apresentação</a>
+</div>
+{% endblock %}
